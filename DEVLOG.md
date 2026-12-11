@@ -633,6 +633,10 @@ Fields: name, email, password
 
 - The base URL reads from `VITE_API_URL` in the frontend `.env`, with `http://localhost:7000` as a fallback, and `withCredentials: true` is set once on the instance so cookies are sent with every request.
 
+## December 10, 2026
+
+- Set it up so that requests stay relative.
+
 ## October 24, 2026
 
 #### **projectAPI.jsx**
