@@ -659,6 +659,11 @@ Fields: name, email, password
 
 - Added getDraftProjects.
 
+## December 11, 2026
+
+- In the production build the base URL is an empty string, so requests like `/api/auth/login` stay relative and go to the same address the page was loaded from. In development it still uses `VITE_API_URL` or `http://localhost:7000`.
+- It uses `import.meta.env.PROD` to tell the two apart, so no environment variable is needed on the static site.
+
 #### **userAPI.jsx**
 
 ## November 20, 2026
@@ -772,3 +777,25 @@ Fields: name, email, password
 **Testing:**
 
 - Tested both themes: filled, outline, and dashed buttons at rest and on hover, the modal X buttons, and the note X buttons. No black borders, no grain, and the X buttons are circles.
+
+---
+
+### Deployment (Render)
+
+## December 11, 2026
+
+- Deployed the frontend as a Render Static Site from the frontend GitHub repository: build command `npm install && npm run build`, publish directory `dist`, no environment variables.
+- Added two rewrite rules, in this order:
+  - `/api/*` rewrites to the backend's `/api/*` on its Render address.
+  - `/*` rewrites to `/index.html`, so refreshing on a page like `/project/123` loads instead of showing an error, since React Router handles those paths.
+- The first rule has to be a Rewrite, not a Redirect. A redirect sends the browser to the API's own address, which would break the single-address setup.
+
+**Why:**
+
+- The browser only ever sees the static site's address, so the login cookie is first-party and works without a custom domain, and CORS never comes into play.
+
+## December 12, 2026
+
+**Testing:**
+
+- Tested the live site: registering works, and the `token` cookie shows up on the static site's address as HttpOnly, Secure, and SameSite Lax. Refreshing, including on a deep link, keeps the user logged in. Creating a project, adding a note, uploading an image, dragging a task, and changing the theme all worked, and deleting the test account removed its data from the database.
